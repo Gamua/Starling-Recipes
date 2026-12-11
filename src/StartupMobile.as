@@ -6,9 +6,9 @@ package
     import flash.filesystem.File;
     import flash.system.System;
 
+    import starling.assets.AssetManager;
     import starling.core.Starling;
     import starling.events.Event;
-    import starling.utils.AssetManager;
     import starling.utils.StringUtil;
     import starling.utils.SystemUtil;
 
@@ -71,16 +71,13 @@ package
             // has not loaded them yet. This happens in the "loadQueue" method; and since this
             // will take a while, we'll update the progress bar accordingly.
 
-            assets.loadQueue(function(ratio:Number):void
+            assets.loadQueue(function(assets:AssetManager):void
             {
-                if (ratio == 1)
-                {
-                    // now would be a good time for a clean-up
-                    System.pauseForGCIfCollectionImminent(0);
-                    System.gc();
+                // now would be a good time for a clean-up
+                System.pauseForGCIfCollectionImminent(0);
+                System.gc();
 
-                    onComplete(assets);
-                }
+                onComplete(assets);
             });
         }
 

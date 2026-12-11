@@ -3,9 +3,9 @@ package
     import flash.display.Sprite;
     import flash.system.System;
 
+    import starling.assets.AssetManager;
     import starling.core.Starling;
     import starling.events.Event;
-    import starling.utils.AssetManager;
 
     import utils.ScreenSetup;
 
@@ -44,16 +44,13 @@ package
         {
             var assets:AssetManager = new AssetManager(scale);
             assets.enqueue(EmbeddedAssets);
-            assets.loadQueue(function(ratio:Number):void
+            assets.loadQueue(function(assets:AssetManager):void
             {
-                if (ratio == 1)
-                {
-                    // now would be a good time for a clean-up
-                    System.pauseForGCIfCollectionImminent(0);
-                    System.gc();
+                // now would be a good time for a clean-up
+                System.pauseForGCIfCollectionImminent(0);
+                System.gc();
 
-                    onComplete(assets);
-                }
+                onComplete(assets);
             });
         }
 

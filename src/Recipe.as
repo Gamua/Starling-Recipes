@@ -10,9 +10,9 @@
 
 package
 {
+    import starling.assets.AssetManager;
     import starling.animation.Juggler;
     import starling.display.Sprite;
-    import starling.utils.AssetManager;
 
     public class Recipe extends Sprite
     {
