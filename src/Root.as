@@ -24,6 +24,7 @@ package
     import recipes.TouchGestures;
     import recipes.WaterReflection;
 
+    import starling.assets.AssetManager;
     import starling.core.Starling;
     import starling.display.Button;
     import starling.display.Image;
@@ -32,7 +33,6 @@ package
     import starling.text.TextField;
     import starling.text.TextFieldAutoSize;
     import starling.utils.Align;
-    import starling.utils.AssetManager;
     import starling.utils.SystemUtil;
 
     import utils.Helpers;
