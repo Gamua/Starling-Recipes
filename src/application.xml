@@ -11,6 +11,8 @@
         <!-- The main SWF or HTML file of the application. Required. -->
         <content>[This value will be overwritten by Flash Builder in the output app.xml]</content>
 
+        <visible>true</visible>
+
         <!-- The aspect ratio ("portrait", "landscape", or "any"). Optional. -->
         <aspectRatio>any</aspectRatio>
 
